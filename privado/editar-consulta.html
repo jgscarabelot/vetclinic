@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Consulta - VetClinic</title>
+    <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+    
+    <div class="menu-container form-page">
+        
+        <div class="page-header">
+            <h2>Editar Consulta</h2>
+            <a href="/consultas" class="back-link">Voltar para Consultas</a>
+        </div>
+        <hr>
+
+        <form action="/salvar-edicao" method="post" class="consulta-form">
+            
+            <input type="hidden" id="id_consulta" name="id_consulta">
+
+            <div class="input-group">
+                <label for="animal">Paciente (Animal):</label>
+                <select id="animal" name="id_animal" required>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label for="veterinario">Responsável (Veterinário):</label>
+                <select id="veterinario" name="id_usuario_vet" required>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="data_hora">Data e Hora:</label>
+                <input type="datetime-local" id="data_hora" name="data_hora" required>
+            </div>
+
+            <div class="input-group">
+                <label for="descricao">Descrição / Observações:</label>
+                <textarea id="descricao" name="descricao" rows="4"></textarea>
+            </div>
+
+            <button type="submit" class="submit-button">Salvar Alterações</button>
+        </form>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const consultaId = urlParams.get('id');
+
+        document.getElementById('id_consulta').value = consultaId;
+
+        async function carregarDados() {
+            try {
+                const response = await fetch(`/api/consulta/${consultaId}`);
+                const data = await response.json();
+
+                document.getElementById('data_hora').value = data.data_hora_formatada;
+                document.getElementById('descricao').value = data.consulta.descricao;
+
+            } catch (err) {
+                console.error('Erro ao carregar dados:', err);
+                alert('Não foi possível carregar os dados da consulta.');
+            }
+        }
+
+        carregarDados();
+
+        document.getElementById('animal').innerHTML = '<option value="1">Rex (Carregado)</option>';
+        document.getElementById('veterinario').innerHTML = '<option value="1">Dr. André (Carregado)</option>';
+
+    </script>
+</body>
+</html>

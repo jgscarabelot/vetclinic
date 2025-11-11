@@ -5,7 +5,7 @@ const { Pool } = pkg;
 const pool = new Pool({
  user: 'postgres',
  host: 'localhost',
- database: 'bd_sistema',
+ database: 'vetclinic',
  password: 'senai',
  port: 5432,
 });

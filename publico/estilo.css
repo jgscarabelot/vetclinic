@@ -1,0 +1,52 @@
+body {
+    font-family: sans-serif;
+  }
+  
+  #form-container { 
+    width: 300px; 
+  }
+  
+  .menu-container { 
+    width: 400px; 
+  }
+  
+  .form-page { 
+    width: 500px; 
+  }
+  
+  #caixaMensagem {
+    color: red;
+  }
+  
+  input[type="text"],
+  input[type="password"],
+  input[type="datetime-local"],
+  input[type="date"],
+  select,
+  textarea {
+    width: 98%;
+  }
+  
+  button,
+  .submit-button,
+  .nav-button,
+  .logout-button {
+    width: 100%;
+  }
+  .tabela-consultas {
+    width: 100%;
+  }
+  
+  .tabela-consultas th,
+  .tabela-consultas td {
+    border: 1px solid #999;
+    text-align: left;
+  }
+  
+  .acao-btn.editar {
+    color: blue;
+  }
+  
+  .acao-btn.excluir {
+    color: red;
+  }

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Consultas - VetClinic</title>
+    <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+    
+    <div class="menu-container form-page">
+        
+        <div class="page-header">
+            <h2>Gestão de Consultas</h2>
+            <a href="/area" class="back-link">Voltar ao Menu</a>
+        </div>
+
+        <hr>
+
+        <h3>Registrar Nova Consulta</h3>
+        <form action="/salvar-consulta" method="post" class="consulta-form">
+            <div class="input-group">
+                <label for="animal">Paciente (Animal):</label>
+                <select id="animal" name="id_animal" required>
+                    <option value="">Selecione um paciente...</option>
+                    <option value="1">Rex (João Pereira)</option>
+                    <option value="2">Mimi (Maria Oliveira)</option>
+                    <option value="3">Thor (João Pereira)</option>
+                    <option value="4">Luna (Pedro Martins)</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label for="veterinario">Responsável (Veterinário):</label>
+                <select id="veterinario" name="id_usuario_vet" required>
+                    <option value="">Selecione o responsável...</option>
+                    <option value="1">Dr. André Silva</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="data_hora">Data e Hora:</label>
+                <input type="datetime-local" id="data_hora" name="data_hora" required>
+            </div>
+
+            <div class="input-group">
+                <label for="descricao">Descrição / Observações:</label>
+                <textarea id="descricao" name="descricao" rows="4"></textarea>
+            </div>
+
+            <button type="submit" class="submit-button">Agendar Consulta</button>
+        </form>
+
+        <hr>
+
+        <h3>Consultas Agendadas</h3>
+        <table class="tabela-consultas">
+            <thead>
+                <tr>
+                    <th>Paciente</th>
+                    <th>Veterinário</th>
+                    <th>Data/Hora</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Rex (João Pereira)</td>
+                    <td>Dr. André Silva</td>
+                    <td>20/10/2025 10:00</td>
+                    <td class="acoes">
+                        <a href="/editar-consulta?id=1" class="acao-btn editar">Editar</a>
+                        <a href="/excluir-consulta?id=1" class="acao-btn excluir">Excluir</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Mimi (Maria Oliveira)</td>
+                    <td>Dr. André Silva</td>
+                    <td>21/10/2025 14:30</td>
+                    <td class="acoes">
+                        <a href="/editar-consulta?id=2" class="acao-btn editar">Editar</a>
+                        <a href="/excluir-consulta?id=2" class="acao-btn excluir">Excluir</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+    </div>
+
+</body>
+</html>

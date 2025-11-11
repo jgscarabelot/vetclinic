@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico do Paciente - VetClinic</title>
+    <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+    
+    <div class="menu-container form-page">
+        
+        <div class="page-header">
+            <h2>Busca de Histórico</h2>
+            <a href="/area" class="back-link">Voltar ao Menu</a>
+        </div>
+
+        <hr>
+
+        <form action="/buscar-historico" method="get" class="search-form">
+            <div class="input-group">
+                <label for="nome_animal">Nome do Paciente:</label>
+                <input type="text" id="nome_animal" name="nome_animal" placeholder="Digite o nome do animal...">
+            </div>
+            <button type="submit" class="submit-button" style="background-color: #007bff;">Buscar</button>
+        </form>
+
+        <hr>
+
+        <h3>Histórico do Paciente: "Rex"</h3>
+        
+        <div class="historico-container">
+            <div class="paciente-info">
+                <strong>Paciente:</strong> Rex<br>
+                <strong>Tutor:</strong> João Pereira (CPF: 111.222.333-44)<br>
+                <strong>Espécie:</strong> Cachorro (Labrador)
+            </div>
+
+            <h4>Consultas Anteriores</h4>
+            <div class="historico-item">
+                <strong>Data:</strong> 20/10/2025 10:00<br>
+                <strong>Veterinário:</strong> Dr. André Silva<br>
+                <strong>Descrição:</strong> Check-up anual e vacinação.<br>
+                <strong>Diagnóstico:</strong> Saudável, leve sobrepeso.
+            </div>
+            
+            <h4>Vacinas Aplicadas</h4>
+            <div class="historico-item">
+                <strong>Vacina:</strong> V10 (Reforço)<br>
+                <strong>Data Aplicação:</strong> 20/10/2025<br>
+                <strong>Próxima Dose:</strong> 20/10/2026
+            </div>
+            <div class="historico-item">
+                <strong>Vacina:</strong> Antirrábica<br>
+                <strong>Data Aplicação:</strong> 20/10/2025<br>
+                <strong>Próxima Dose:</strong> 20/10/2026
+            </div>
+        </div>
+        
+    </div>
+
+</body>
+</html>
